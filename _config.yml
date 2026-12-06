@@ -36,7 +36,7 @@ social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: 서권탁
-  email: # 공개해도 되는 이메일을 넣으면 사이드바에 메일 아이콘이 생깁니다
+  email: seogwontak@gmail.com # 사이드바 하단 메일 아이콘
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
@@ -89,7 +89,7 @@ pageviews:
 #     light — Use the light color scheme
 #     dark — Use the dark color scheme
 #
-theme_mode: dark # [light | dark]  goldboll처럼 다크 고정. 비우면 시스템 설정 + 토글 버튼
+theme_mode: # 비워 둬야 라이트/다크 전환이 켜진다. 기본값(라이트)은 _includes/favicons.html 에서 정한다
 
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url

@@ -59,4 +59,4 @@ flowchart TD
 
 </details>
 
-관련: 스프링의 탄생 배경 · DI · [IoC](/posts/ioc/)
+관련: [스프링의 탄생 배경](/posts/spring-history/) · DI · [IoC](/posts/ioc/)

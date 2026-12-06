@@ -53,3 +53,34 @@ details.callout {
     }
   }
 }
+
+/* 상단 라이트/다크 전환 버튼: 현재 라이트면 달, 다크면 해를 보여 준다. */
+#theme-toggle {
+  margin-left: 0.5rem;
+  color: var(--topbar-text-color);
+}
+
+/* 검색창 오른쪽에 버튼이 붙도록, 검색창을 오른쪽으로 밀고 원래의 오른쪽 여백은 버튼으로 옮긴다. */
+@media (min-width: 850px) {
+  #topbar search {
+    margin-left: auto;
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  #theme-toggle {
+    margin-right: 3.5rem;
+  }
+}
+
+html:not([data-bs-theme='dark']) #theme-toggle [data-show-in='dark'],
+html[data-bs-theme='dark'] #theme-toggle [data-show-in='light'] {
+  display: none;
+}
+
+/* 전환 버튼을 상단으로 옮겼으므로 사이드바 하단의 기본 테마 메뉴는 숨긴다. */
+#sidebar .sidebar-bottom > .btn-group.dropup,
+#sidebar .sidebar-bottom > .btn-group.dropup + .icon-border {
+  display: none;
+}
