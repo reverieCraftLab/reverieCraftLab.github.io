@@ -1,0 +1,55 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 옵시디언 접힘 콜아웃([!warning]- 등)을 Chirpy prompt 와 같은 색으로 보여 준다. */
+details.callout {
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--prompt-text-color);
+
+  > summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::before {
+      content: '\f054';
+      font: var(--fa-font-solid);
+      display: inline-block;
+      width: 1.5rem;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.75rem;
+
+    &::before { transform: rotate(90deg); }
+  }
+
+  > :last-child { margin-bottom: 0; }
+
+  @each $type in tip, info, warning, danger {
+    &.callout-#{$type} {
+      background-color: var(--prompt-#{$type}-bg);
+
+      > summary::before { color: var(--prompt-#{$type}-icon-color); }
+    }
+  }
+}
