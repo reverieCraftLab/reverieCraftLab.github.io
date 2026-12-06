@@ -259,20 +259,22 @@ def wrap(text, width):
 def make_thumbnail(path, title, categories):
     """1200x630(1.91:1) 카드 이미지. 홈 화면 목록과 링크 공유 미리보기에 쓰인다."""
     label = " · ".join(categories)
-    rows = wrap(title, 22)
+    rows = wrap(title, 14)
+    # 홈 카드는 이미지 가운데를 잘라 보여 주므로 글자를 가운데 정렬한다.
+    y0 = 345 - (len(rows) - 1) * 44
     tspans = "".join(
-        '<text x="80" y="%d" class="t">%s</text>' % (290 + i * 92, escape(r)) for i, r in enumerate(rows)
+        '<text x="600" y="%d" class="t">%s</text>' % (y0 + i * 88, escape(r)) for i, r in enumerate(rows)
     )
     svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#14261d"/><stop offset="1" stop-color="#0b1510"/></linearGradient></defs>
-<style>.t{font:700 72px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#f2f5f3}
-.c{font:500 34px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#7fc89a}
-.f{font:500 28px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#8a9a90}</style>
+<style>.t{text-anchor:middle;font:700 68px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#f2f5f3}
+.c{text-anchor:middle;font:500 34px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#7fc89a}
+.f{text-anchor:middle;font:500 28px Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#8a9a90}</style>
 <rect width="1200" height="630" fill="url(#g)"/>
-<rect x="80" y="96" width="64" height="6" rx="3" fill="#7fc89a"/>
-<text x="80" y="160" class="c">%s</text>%s
-<text x="80" y="566" class="f">Reverie Craft Lab</text>
+<rect x="568" y="76" width="64" height="6" rx="3" fill="#7fc89a"/>
+<text x="600" y="140" class="c">%s</text>%s
+<text x="600" y="560" class="f">Reverie Craft Lab</text>
 </svg>
 """ % (escape(label), tspans)
     with open(path, "w", encoding="utf-8") as f:
