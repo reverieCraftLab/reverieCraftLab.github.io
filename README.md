@@ -1,6 +1,6 @@
 # Reverie Craft Lab
 
-https://reveriecraftlab.github.io — [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마(Chirpy Starter 방식)로 만든 기술 블로그.
+https://reveriecraftlab.com — [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마(Chirpy Starter 방식)로 만든 기술 블로그.
 
 ## 글 올리는 흐름
 
