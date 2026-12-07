@@ -42,6 +42,9 @@ CALLOUT_DEFAULT_TITLE = {
     "example": "예시", "quote": "인용",
 }
 
+# 이 제목의 콜아웃은 블로그에서 뺀다 (옵시디언 노트에는 남긴다).
+SKIP_CALLOUT_TITLES = {"헷갈렸던 것"}
+
 CALLOUT_START = re.compile(r"^>\s*\[!(\w+)\]([+-]?)\s*(.*)$")
 WIKILINK = re.compile(r"(!?)\[\[([^\]|#]+)(#[^\]|]*)?(\|[^\]]*)?\]\]")
 NUM_PREFIX = re.compile(r"^[\d][\d.\-]*\.?\s*")
@@ -138,6 +141,13 @@ def convert_callouts(body):
             i += 1
         while content and not content[-1].strip():
             content.pop()
+
+        if title in SKIP_CALLOUT_TITLES:
+            # 공부 기록용 칸은 블로그에 올리지 않는다. 앞뒤 빈 줄도 정리한다.
+            while out and not out[-1].strip():
+                out.pop()
+            out.append("")
+            continue
 
         if out and out[-1].strip():
             out.append("")

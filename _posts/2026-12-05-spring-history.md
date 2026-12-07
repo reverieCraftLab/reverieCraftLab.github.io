@@ -50,13 +50,4 @@ flowchart LR
 > 과거 자바 기업 표준인 EJB는 코드가 기술에 강하게 종속되어 무겁고 테스트하기 어려웠다. 스프링은 순수 자바 객체(POJO)만으로 개발할 수 있도록 DI 컨테이너를 제공하며 등장했다. 이 생각은 구현에 종속되지 않게 하자는 DIP와도 이어진다.
 {: .prompt-tip }
 
-<details class="callout callout-warning" markdown="1">
-<summary>헷갈렸던 것</summary>
-
-- POJO의 뜻에 DI, 인터페이스를 섞었다. POJO는 특정 기술에 종속되지 않은 평범한 자바 객체일 뿐이고, DI는 POJO를 쓰기 쉽게 해 주는 스프링의 기술이다.
-- "비즈니스 로직에 집중"은 POJO의 뜻이 아니라 장점이다.
-- EJB가 힘들었던 이유를 "무거워서"로만 생각했다. 핵심은 종속 때문에 컨테이너 없이 테스트하기 어려웠다는 점이다.
-
-</details>
-
 관련: [스프링이란](/posts/what-is-spring/) · [SOLID](/posts/solid/#dip)

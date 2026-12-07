@@ -51,12 +51,4 @@ flowchart TD
 > 스프링은 자바 애플리케이션 개발을 돕는 프레임워크 묶음이다. 핵심은 객체의 생성과 연결을 대신 맡는 스프링 컨테이너(IoC, DI)이고, 이를 통해 POJO 기반으로 OCP와 DIP를 지키는 개발이 가능하다.
 {: .prompt-tip }
 
-<details class="callout callout-warning" markdown="1">
-<summary>헷갈렸던 것</summary>
-
-- JDK를 스프링의 구성 요소로 생각했다. JDK는 스프링이 실행되는 기반이다.
-- IoC를 CI라고 적었다. CI는 보통 지속적 통합을 뜻한다.
-
-</details>
-
 관련: [스프링의 탄생 배경](/posts/spring-history/) · DI · [IoC](/posts/ioc/)
