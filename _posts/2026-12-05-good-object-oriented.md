@@ -98,4 +98,4 @@ private MemberRepository memberRepository = new MemoryMemberRepository();
 
 </details>
 
-관련: [SOLID](/posts/solid/) · 객체지향 설계와 스프링
+관련: [SOLID](/posts/solid/) · [객체지향 설계와 스프링](/posts/oop-design-and-spring/)
