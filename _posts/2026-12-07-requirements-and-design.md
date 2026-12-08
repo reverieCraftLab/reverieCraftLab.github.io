@@ -48,7 +48,7 @@ flowchart LR
 
 > **구분**
 >
-> - 메모리 저장소는 개발·테스트용이다. 애플리케이션이 꺼지면 데이터가 사라지고, 서버를 여러 대 띄우면 데이터가 공유되지 않으며, `HashMap`은 동시 접근에 안전하지 않다(실무에서는 `ConcurrentHashMap`).
+> - 메모리 저장소는 개발·테스트용이다. 애플리케이션이 꺼지면 데이터가 사라지고, 서버를 여러 대 띄우면 데이터가 공유되지 않으며, `HashMap`은 동시 접근에 안전하지 않다([자료] 동시 접근에는 `ConcurrentHashMap` 같은 스레드 안전한 Map을 쓴다).
 > - 할인 정책을 바꿀 때는 `DiscountPolicy`를 구현한 새 구현체를 추가한다. 다만 주문 서비스가 `new FixDiscountPolicy()`로 직접 생성하면 주문 서비스도 고쳐야 한다(OCP, DIP 위반).
 {: .prompt-info }
 
@@ -56,5 +56,9 @@ flowchart LR
 >
 > 요구사항 중 저장소나 할인 정책처럼 미확정이거나 바뀔 가능성이 높은 부분은 인터페이스로 역할을 먼저 정의합니다. 그리고 메모리 저장소 같은 임시 구현체로 개발을 시작하고, 결정이 나면 구현체만 교체합니다. 이렇게 하면 결정을 기다리지 않고 병렬로 개발을 진행할 수 있습니다.
 {: .prompt-tip }
+
+## 출처
+- [공식] Java API, `ConcurrentHashMap` — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+- [자료] Baeldung, *A Guide to ConcurrentMap* (HashMap은 스레드 안전하지 않다) — https://www.baeldung.com/java-concurrent-map
 
 관련: [좋은 객체지향](/posts/good-object-oriented/) · [객체지향 설계와 스프링](/posts/oop-design-and-spring/) · [프로젝트 생성](/posts/project-setup/)

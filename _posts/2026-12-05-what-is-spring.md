@@ -51,4 +51,8 @@ flowchart TD
 > 스프링은 자바 애플리케이션 개발을 돕는 프레임워크 묶음이다. 핵심은 객체의 생성과 연결을 대신 맡는 스프링 컨테이너(IoC, DI)이고, 이를 통해 POJO 기반으로 OCP와 DIP를 지키는 개발이 가능하다.
 {: .prompt-tip }
 
+## 출처
+- [공식] IoC와 DI의 관계 (DI는 IoC의 특수한 형태): Spring Framework Reference, *Introduction to the Spring IoC Container and Beans* — https://docs.spring.io/spring-framework/reference/core/beans/introduction.html
+- 예전 문서(6.0)는 "IoC is also known as dependency injection"이라고 같은 뜻처럼 썼다. 최신 문서 표현을 따른다.
+
 관련: [스프링의 탄생 배경](/posts/spring-history/) · DI · [IoC](/posts/ioc/)

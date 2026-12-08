@@ -95,9 +95,9 @@ flowchart LR
 > | 구현체가 여러 개이거나 바뀔 예정 (저장소, 결제 수단, 할인 정책) | 구현이 하나이고 바뀔 계획이 없음 (대부분의 서비스) |
 > | 외부 시스템과 연결되는 부분 (DB, 외부 API, 문자·메일 발송) | 단순한 조율 로직, 계산 유틸 |
 >
-> - 실무 조합: `@Service public class MemberService`(인터페이스 없음) + `interface MemberRepository extends JpaRepository`(인터페이스 있음)
-> - 나중에 필요해지면 IntelliJ의 Extract Interface로 금방 인터페이스를 뽑을 수 있다.
-> - 강의 예제의 `MemberService` + `MemberServiceImpl`은 역할과 구현의 분리를 보여 주기 위한 교육용 구조다.
+> - [실무] 구현이 하나뿐인 서비스에 인터페이스를 둘지는 의견이 갈린다. 단일 구현 인터페이스는 피하자는 스타일 가이드도 있고, Spring Boot 공식 문서 예제처럼 서비스가 인터페이스를 구현하는 형태도 있다.
+> - [공식] 기술적으로 인터페이스가 꼭 필요하지는 않다. Spring Boot는 기본으로 CGLIB 프록시를 써서, 인터페이스가 없는 클래스에도 AOP(트랜잭션 등)가 적용된다.
+> - [공식] 나중에 필요해지면 IntelliJ의 Extract Interface 리팩터링(Refactor → Extract → Interface)으로 클래스에서 인터페이스를 뽑을 수 있다.
 {: .prompt-info }
 
 **판단 예시**
@@ -110,5 +110,12 @@ flowchart LR
 >
 > 모든 클래스에 인터페이스를 만들 필요는 없습니다. 인터페이스를 만들면 파일이 늘어나고, 코드만 보고 실제 어떤 구현이 동작하는지 바로 알 수 없는 추상화 비용이 생깁니다. 그래서 구현이 바뀔 가능성이 있는 곳에만 인터페이스를 두고, 나머지는 구체 클래스로 시작했다가 필요할 때 인터페이스로 바꿉니다. 예를 들어 저장소는 DB가 바뀔 수 있어서 인터페이스로 두고, 구현이 하나뿐인 서비스는 클래스로 만들어 `@Service`를 붙입니다.
 {: .prompt-tip }
+
+## 출처
+- [공식] 생성자 주입과 서비스 예제: Spring Boot Reference, *Spring Beans and Dependency Injection* — https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html
+- [공식] 부트의 기본 프록시(CGLIB): Spring Boot Reference, *Aspect-Oriented Programming* — https://docs.spring.io/spring-boot/reference/features/aop.html
+- [공식] IntelliJ Extract Interface — https://www.jetbrains.com/help/idea/extract-interface.html
+- [실무] 단일 구현 인터페이스를 피하자는 의견: *Spring Boot Style Guide* — https://github.com/helpermethod/spring-boot-style-guide
+- [실무] 장단점 정리: Baeldung, *Should We Create an Interface for Only One Implementation?* — https://www.baeldung.com/java-interface-single-implementation
 
 관련: [좋은 객체지향](/posts/good-object-oriented/) · [SOLID](/posts/solid/) · [IoC](/posts/ioc/)

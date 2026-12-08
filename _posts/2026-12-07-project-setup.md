@@ -35,7 +35,7 @@ generated_by: obsidian2chirpy
 >
 > - 2026-12 기준 start.spring.io는 Spring Boot 4.x만 제공한다. 3.x 화면으로 된 자료가 많지만, 스프링 컨테이너와 DI의 원리는 4.x에서도 같다.
 > - SNAPSHOT은 개발 중인 빌드라 바뀔 수 있으므로 고르지 않는다.
-> - Group은 원래 소유한 도메인을 뒤집어 쓰는 것이 관례다(예: `com.reveriecraftlab`). 학습용 예제라 `study`로 정했다.
+> - [공식] Group은 내가 관리하는 도메인을 거꾸로 쓰는 것이 Maven 명명 규칙이다(예: `com.reveriecraftlab`). 학습용 예제라 `study`로 정했다.
 > - 패키지 이름은 Group + Artifact로 정해진다. `study` + `core` → `study.core`
 > - 예제 자료의 패키지가 `hello.core`라면 `study.core`로 바꿔 쓴다. 컴포넌트 스캔의 basePackages처럼 패키지 이름이 설정값으로 들어가는 곳은 특히 주의한다.
 {: .prompt-info }
@@ -70,7 +70,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test' // 테스트에만 쓰는 라이브러리
 }
 ```
-- `dependencies`에 버전이 없는 이유: 스프링 부트 버전과 `dependency-management` 플러그인이 맞는 버전을 정해 줘서, 라이브러리끼리 버전 충돌이 나지 않는다.
+- [공식] `dependencies`에 버전이 없는 이유: 스프링 부트 버전과 `dependency-management` 플러그인이 맞는 버전을 정해 줘서, 라이브러리끼리 버전 충돌이 나지 않는다.
 - 테스트 도구는 `testImplementation`으로 나눠 배포용 jar에 들어가지 않게 한다.
 - 의존성을 선택하지 않아도 `spring-boot-starter`(스프링 핵심)는 기본으로 들어온다.
 
@@ -85,7 +85,7 @@ flowchart LR
         A2["실행"] --> C2["바로 컴파일"] --> D2["실행"]
     end
 ```
-IntelliJ로 실행하면 Gradle을 띄우고 준비하는 단계가 빠져서 실행과 테스트가 빨라진다.
+IntelliJ로 실행하면 Gradle을 띄우고 준비하는 단계가 빠져서 실행과 테스트가 빨라질 수 있다. [공식] IntelliJ 설정 화면 안내: IDE로 빌드하면 더 빠를 수 있지만 모든 Gradle 플러그인을 지원하지는 않는다.
 
 > **구분**
 >
@@ -105,5 +105,11 @@ IntelliJ로 실행하면 Gradle을 띄우고 준비하는 단계가 빠져서 �
 >
 > Gradle은 의존성 관리와 빌드 자동화를 맡는 빌드 도구입니다. `build.gradle`에 라이브러리를 적으면 필요한 라이브러리까지 함께 내려받고, 스프링 부트의 dependency-management 플러그인이 버전을 맞춰 줘서 충돌을 막습니다. 그리고 컴파일, 테스트, jar 생성을 `./gradlew build` 명령 하나로 처리해 배포 파일을 만듭니다.
 {: .prompt-tip }
+
+## 출처
+- [공식] 버전 관리: Spring Boot Gradle Plugin Reference, *Managing Dependencies* — https://docs.spring.io/spring-boot/gradle-plugin/managing-dependencies.html
+- [공식] Group 명명 규칙: Maven, *Naming convention of Maven coordinates* — https://maven.apache.org/guides/mini/guide-naming-conventions.html
+- [공식] 2026-12 기준 제공 버전: https://start.spring.io
+- [공식] IntelliJ Gradle 설정 화면(Build and run using)의 안내 문구
 
 관련: [객체지향 설계와 스프링](/posts/oop-design-and-spring/)
