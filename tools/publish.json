@@ -61,6 +61,12 @@
       "date": "2026-12-07 15:10"
     },
     {
+      "note": "개념/01.스프링 핵심 원리 - 기본편/2.예제 만들기/2-4. 회원 도메인 개발.md",
+      "slug": "member-domain-development",
+      "title": "회원 도메인 개발 — 서비스와 저장소 구현",
+      "date": "2026-12-27 14:30"
+    },
+    {
       "note": "개념/01.스프링 핵심 원리 - 기본편/3.객체지향 원리 적용/3.IoC.md",
       "slug": "ioc",
       "title": "IoC (Inversion of Control, 제어의 역전)",
