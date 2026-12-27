@@ -101,11 +101,6 @@ IntelliJ로 실행하면 Gradle을 띄우고 준비하는 단계가 빠져서 �
 > 3. 그래서 먼저 순수 자바로 만들며 OCP와 DIP가 깨지는 상황을 겪고, 이후 스프링으로 바꿔 차이를 확인한다.
 {: .prompt-tip }
 
-> **면접 답변**
->
-> Gradle은 의존성 관리와 빌드 자동화를 맡는 빌드 도구입니다. `build.gradle`에 라이브러리를 적으면 필요한 라이브러리까지 함께 내려받고, 스프링 부트의 dependency-management 플러그인이 버전을 맞춰 줘서 충돌을 막습니다. 그리고 컴파일, 테스트, jar 생성을 `./gradlew build` 명령 하나로 처리해 배포 파일을 만듭니다.
-{: .prompt-tip }
-
 ## 출처
 - [공식] 버전 관리: Spring Boot Gradle Plugin Reference, *Managing Dependencies* — https://docs.spring.io/spring-boot/gradle-plugin/managing-dependencies.html
 - [공식] Group 명명 규칙: Maven, *Naming convention of Maven coordinates* — https://maven.apache.org/guides/mini/guide-naming-conventions.html

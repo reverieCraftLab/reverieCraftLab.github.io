@@ -113,11 +113,6 @@ public class MemberServiceImpl implements MemberService {
 > - [의견] `Member`의 필드는 가입 뒤에 값을 바꾸는 요구사항이 없으므로 `final`로 막았다.
 {: .prompt-info }
 
-> **면접 답변**
->
-> 저장 방식이 정해지지 않은 상태에서는 저장소를 인터페이스로 정의하고 메모리 구현체로 먼저 개발한다. 회원 서비스는 인터페이스의 저장과 조회 기능을 사용한다. 다만 서비스 안에서 구현체를 `new`로 직접 만들면 구체 클래스에 의존하므로 DIP를 어기고, 저장소를 바꿀 때 서비스 코드도 고쳐야 하므로 OCP도 어긴다.
-{: .prompt-tip }
-
 ## 출처
 - [공식] Oracle Java Tutorials, *Enum Types* — https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
 - [공식] Java 21 API, `HashMap` — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html

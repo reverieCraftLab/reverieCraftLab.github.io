@@ -106,11 +106,6 @@ flowchart LR
 - `OrderService`: 주문 흐름 조율, 구현 하나 → 구체 클래스
 - 부가세 계산 유틸: 바뀔 구현이 없는 단순 계산 → 구체 클래스
 
-> **면접 답변**
->
-> 모든 클래스에 인터페이스를 만들 필요는 없습니다. 인터페이스를 만들면 파일이 늘어나고, 코드만 보고 실제 어떤 구현이 동작하는지 바로 알 수 없는 추상화 비용이 생깁니다. 그래서 구현이 바뀔 가능성이 있는 곳에만 인터페이스를 두고, 나머지는 구체 클래스로 시작했다가 필요할 때 인터페이스로 바꿉니다. 예를 들어 저장소는 DB가 바뀔 수 있어서 인터페이스로 두고, 구현이 하나뿐인 서비스는 클래스로 만들어 `@Service`를 붙입니다.
-{: .prompt-tip }
-
 ## 출처
 - [공식] 생성자 주입과 서비스 예제: Spring Boot Reference, *Spring Beans and Dependency Injection* — https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html
 - [공식] 부트의 기본 프록시(CGLIB): Spring Boot Reference, *Aspect-Oriented Programming* — https://docs.spring.io/spring-boot/reference/features/aop.html

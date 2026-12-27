@@ -28,6 +28,7 @@ https://reveriecraftlab.com — [Chirpy](https://github.com/cotes2020/jekyll-the
 ## 변환 규칙
 
 - 콜아웃: `abstract·info` → 파란 상자, `question·tip` → 초록, `warning` → 노랑, `danger·bug` → 빨강, `example` → 상자 없이 제목만
+- 블로그에서 빼는 것: `헷갈렸던 것`, `면접 답변` 콜아웃과 `## 면접 답변` 소제목 아래 콜아웃 (볼트 노트에는 그대로 남음)
 - 접힘 콜아웃 `[!type]-` → 클릭해서 펼치는 `<details>` 상자
 - 위키링크: 함께 올리는 노트(파일명, 제목, aliases, 영문 `##` 소제목)면 링크로, 아니면 글자만 남김
 - Mermaid(머메이드) 블록이 있으면 `mermaid: true` 자동 추가

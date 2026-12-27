@@ -43,7 +43,9 @@ CALLOUT_DEFAULT_TITLE = {
 }
 
 # 이 제목의 콜아웃은 블로그에서 뺀다 (옵시디언 노트에는 남긴다).
-SKIP_CALLOUT_TITLES = {"헷갈렸던 것"}
+SKIP_CALLOUT_TITLES = {"헷갈렸던 것", "면접 답변"}
+# 이 '## 소제목' 과 바로 아래에 이어지는 콜아웃들도 함께 뺀다.
+SKIP_SECTION_TITLES = {"면접 답변"}
 
 CALLOUT_START = re.compile(r"^>\s*\[!(\w+)\]([+-]?)\s*(.*)$")
 WIKILINK = re.compile(r"(!?)\[\[([^\]|#]+)(#[^\]|]*)?(\|[^\]]*)?\]\]")
@@ -121,6 +123,24 @@ def in_code_mask(lines):
         else:
             mask.append(False)
     return mask
+
+
+def drop_sections(body):
+    lines = body.split("\n")
+    mask = in_code_mask(lines)
+    out, i = [], 0
+    while i < len(lines):
+        m = None if mask[i] else re.match(r"^##\s+(.+?)\s*$", lines[i])
+        if m and m.group(1) in SKIP_SECTION_TITLES:
+            i += 1
+            while i < len(lines) and (not lines[i].strip() or lines[i].startswith(">")):
+                i += 1
+            if out and out[-1].strip():
+                out.append("")
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out)
 
 
 def convert_callouts(body):
@@ -361,6 +381,7 @@ def main():
         images, missing = [], []
         body = clean_obsidian(body)
         body = convert_links(body, index, os.path.dirname(path), vault, slug, images, missing)
+        body = drop_sections(body)
         body = convert_callouts(body)
         body = re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
 

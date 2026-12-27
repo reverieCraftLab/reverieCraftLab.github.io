@@ -87,11 +87,6 @@ flowchart LR
 > - [공식] 실행 중 실제로 연결된 빈은 Spring Boot Actuator의 `/actuator/beans`로 확인할 수 있다.
 {: .prompt-info }
 
-> **면접 답변**
->
-> 클래스 다이어그램은 코드에 있는 클래스와 인터페이스의 정적인 관계를, 객체 다이어그램은 실행 중 실제로 생성된 객체들의 연결을 보여 줍니다. 역할과 구현을 나눠 두면 클래스 다이어그램에는 구현체 후보가 모두 있지만, 실행할 때 어떤 구현체를 쓸지는 객체를 생성하고 연결하는 설정이 정합니다. 그래서 구현체를 바꿔도 클래스 다이어그램은 그대로이고 객체 다이어그램만 바뀝니다.
-{: .prompt-tip }
-
 ## 출처
 - [자료] 객체 다이어그램은 특정 시점의 인스턴스와 연결을 보여 주는 스냅숏이다: Martin Fowler, *UML Distilled* 6장 / IBM, *Object diagrams* — https://www.ibm.com/support/knowledgecenter/SS4JE2_7.5.5/com.ibm.xtools.modeler.doc/topics/cobjdiags.html
 - [공식] Spring Boot Actuator, *Beans (beans)* — https://docs.spring.io/spring-boot/api/rest/actuator/beans.html

@@ -45,11 +45,6 @@ flowchart LR
 > - [공식] 스프링 부트는 스프링 기반 애플리케이션을 최소한의 설정으로 바로 실행할 수 있게 해 주는 도구다. 스프링을 대체하지 않고 스프링 위에서 동작한다.
 {: .prompt-info }
 
-> **면접 답변**
->
-> 과거 자바 기업 표준인 EJB는 코드가 기술에 강하게 종속되어 무겁고 테스트하기 어려웠다. 스프링은 순수 자바 객체(POJO)만으로 개발할 수 있도록 DI 컨테이너를 제공하며 등장했다. 이 생각은 구현에 종속되지 않게 하자는 DIP와도 이어진다.
-{: .prompt-tip }
-
 ## 출처
 - [자료] 이름의 유래, 2002년 책: Rod Johnson, *Spring Framework: The Origins of a Project and a Name* (spring.io 블로그, 2006) — https://spring.io/blog/2006/11/09/spring-framework-the-origins-of-a-project-and-a-name/
 - [자료] 2003년 6월 공개, 2004년 3월 1.0, 2014년 4월 부트 1.0: Wikipedia, *Spring Framework*
